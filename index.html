@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK MSc 2027 申請追蹤與選校工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F3F7;
+  --ink-primary: #102338;
+  --ink-secondary: #4B5E73;
+  --ink-muted: #6C7D90;
+  --border-hairline: #DCE3EC;
+  --border-strong: #C2CDD9;
+  --accent-green: #0F5C4D;
+  --accent-green-hover: #0B473B;
+  --accent-green-soft: #E7F3F0;
+  --alert-red: #B91C1C;
+  --alert-red-soft: #FEF2F2;
+  --alert-amber: #B45309;
+  --alert-amber-soft: #FFFBEB;
+  --status-blue: #1D4ED8;
+  --status-blue-soft: #EFF6FF;
+  --font-serif: 'Newsreader', Georgia, 'Noto Serif TC', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-green-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+/* Masthead */
+.masthead {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 28px 32px 0;
+  margin-bottom: 24px;
+}
+
+.masthead-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.masthead-title-group h1 {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.masthead-subtitle {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+  font-size: 0.94rem;
+}
+
+.masthead-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Summary Strip */
+.summary-strip {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 22px 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.summary-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.summary-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.summary-label {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.summary-value.urgent {
+  color: var(--alert-red);
+}
+
+.summary-meta {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Tabs */
+.tab-nav {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 2px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink-primary);
+}
+
+.tab-btn.active {
+  color: var(--accent-green);
+  border-bottom-color: var(--accent-green);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Panels */
+.panel-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+/* Overview Grid */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* School Rows */
+.school-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.school-row {
+  padding: 18px 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.school-row:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.school-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.school-identity h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.school-program-name {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.school-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.status-select.status-offer {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+  border-color: #A7D7CC;
+}
+
+.status-select.status-interview {
+  background: var(--alert-red-soft);
+  color: var(--alert-red);
+  border-color: #FECACA;
+}
+
+.status-select.status-review {
+  background: var(--status-blue-soft);
+  color: var(--status-blue);
+  border-color: #BFDBFE;
+}
+
+.status-select.status-declined {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.school-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.fact-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.fact-item strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.school-note-line {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 8px 0 0;
+}
+
+.school-row-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  flex-wrap: wrap;
+}
+
+.priority-stars {
+  color: var(--alert-amber);
+  letter-spacing: 1px;
+}
+
+.row-links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Deadline List */
+.deadline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.deadline-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.deadline-item:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.deadline-item.done .deadline-title,
+.deadline-item.done .deadline-meta {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.deadline-check {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.deadline-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.deadline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.deadline-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.deadline-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-urgent {
+  background: var(--alert-red-soft);
+  color: var(--alert-red);
+}
+
+.badge-soon {
+  background: var(--alert-amber-soft);
+  color: var(--alert-amber);
+}
+
+.badge-normal {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.badge-done {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+.deadline-meta {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
+.deadline-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+.source-prefix {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.source-link {
+  color: var(--accent-green);
+  background: var(--accent-green-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.source-link:hover {
+  background: #D6EBE5;
+  text-decoration: underline;
+}
+
+.deadline-item.done .source-link {
+  opacity: 0.7;
+  text-decoration: none;
+}
+
+.deadline-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-link-danger {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.btn-link-danger:hover {
+  color: var(--alert-red);
+  text-decoration: underline;
+}
+
+/* Buttons & Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 0.82rem;
+}
+
+.btn-primary {
+  background: var(--accent-green);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-green-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.file-btn {
+  margin: 0;
+}
+
+.select-control {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+}
+
+/* Compare Table */
+.fx-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.fx-control input {
+  width: 82px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 960px;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.compare-table th {
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-canvas);
+  white-space: nowrap;
+}
+
+.compare-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.compare-table th.sortable:hover {
+  color: var(--accent-green);
+}
+
+.compare-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-num {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.sub-text {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pill-pass {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+.pill-fail {
+  background: var(--alert-red-soft);
+  color: var(--alert-red);
+}
+
+.pill-neutral {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.footnote {
+  margin: 14px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Programmes & Modules Tab */
+.program-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.program-selector {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.selector-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 15px 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.selector-btn:last-child {
+  border-bottom: none;
+}
+
+.selector-btn:hover {
+  background: var(--bg-canvas);
+}
+
+.selector-btn.active {
+  background: var(--accent-green-soft);
+  border-left: 3px solid var(--accent-green);
+}
+
+.selector-btn strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+}
+
+.selector-btn span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.program-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.program-detail-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.detail-block h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--ink-primary);
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.clean-list li {
+  margin-bottom: 6px;
+}
+
+.module-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.module-tag {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-size: 0.83rem;
+  color: var(--ink-primary);
+}
+
+.module-tag.core {
+  background: var(--accent-green-soft);
+  border-color: #B7DED5;
+  color: var(--accent-green);
+}
+
+/* IELTS Checker */
+.ielts-inputs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.score-field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.score-field input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ielts-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.ielts-card {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  background: var(--bg-surface);
+}
+
+.ielts-card.pass {
+  border-color: #8FC9BC;
+  background: #F4FBF9;
+}
+
+.ielts-card.fail {
+  border-color: #F5C2C2;
+  background: #FFF9F9;
+}
+
+.ielts-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.ielts-card p {
+  margin: 4px 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 35, 56, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 540px;
+  border: 1px solid var(--border-hairline);
+  padding: 22px 24px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.icon-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.form-row input,
+.form-row textarea,
+.form-row select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.92rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 200;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .summary-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary-cell {
+    border-right: none;
+    padding-right: 0;
+  }
+  .overview-grid,
+  .program-layout,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 16px 14px 48px;
+  }
+  .masthead {
+    padding: 20px 18px 0;
+  }
+  .panel-block {
+    padding: 18px 16px;
+  }
+  .school-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ielts-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lock-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-canvas); }
+.lock-screen[hidden], .app-shell[hidden] { display: none; }
+.lock-card { width: 100%; max-width: 400px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 32px; }
+.lock-card h1 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
+.lock-card p { color: var(--ink-secondary); font-size: 0.92rem; margin: 0 0 20px; }
+.lock-card form { display: flex; flex-direction: column; gap: 10px; }
+.lock-card label { font-size: 0.85rem; font-weight: 600; color: var(--ink-secondary); }
+.lock-card input { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 1rem; }
+.lock-card .lock-error { color: var(--alert-red); font-size: 0.88rem; margin: 0; }
+.lock-card .lock-error[hidden] { display: none; }
+</style>
+</head>
+<body>
+  <section class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <h1>UK MSc 2027 申請追蹤與選校工作台</h1>
+      <p>此頁面已加密保護，請輸入密碼以檢視申請進度與截止日期。</p>
+      <form id="unlock-form" autocomplete="off">
+        <label for="unlock-password">密碼</label>
+        <input type="password" id="unlock-password" autocomplete="current-password" placeholder="請輸入密碼" required autofocus />
+        <button type="submit" class="btn btn-primary" id="btn-unlock">解鎖進入</button>
+        <p class="lock-error" id="unlock-error" hidden></p>
+      </form>
+    </div>
+  </section>
+  <div class="app-shell" id="app-shell" hidden>
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-main">
+        <div class="masthead-title-group">
+          <h1>UK MSc 2027 申請追蹤與選校工作台</h1>
+          <p class="masthead-subtitle">
+            這是單一網頁檔，不需要伺服器，直接用瀏覽器開啟即可。Gmail 申請進度、各校官方課程資訊與 QS 排名已整理在內，所有狀態、截止日與筆記都能即時更新並自動儲存於本機瀏覽器。
+          </p>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-secondary" id="btn-export">匯出備份</button>
+          <button type="button" class="btn btn-secondary" id="btn-export-html">下載獨立網頁</button>
+          <label class="btn btn-secondary file-btn">
+            匯入備份
+            <input type="file" id="input-import" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-reset">重設為原始資料</button>
+          <button type="button" class="btn btn-secondary" id="btn-lock">鎖定</button>
+        </div>
+      </div>
+
+      <!-- Urgent Strip + Quick Metrics -->
+      <div class="summary-strip" id="summary-strip">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="tab-nav" aria-label="主要檢視模式">
+        <button type="button" class="tab-btn active" data-tab="overview">申請進度與截止日</button>
+        <button type="button" class="tab-btn" data-tab="compare">五校門檻與排名比較</button>
+        <button type="button" class="tab-btn" data-tab="programs">校系特色與課程清單</button>
+        <button type="button" class="tab-btn" data-tab="ielts">雅思達標即時檢核</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: Overview & Deadlines -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="overview-grid">
+          <!-- Left: 5 Schools Status Board -->
+          <div class="panel-block">
+            <div class="section-header">
+              <div>
+                <h2>各校申請現況</h2>
+                <p class="section-desc">直接點選狀態選單即可即時更新進度，或點擊「編輯與筆記」修改條件、訂金與個人筆記。</p>
+              </div>
+              <div class="filter-group">
+                <select id="filter-status" class="select-control" aria-label="篩選申請狀態">
+                  <option value="all">顯示全部 5 校</option>
+                  <option value="Conditional Offer">Conditional Offer</option>
+                  <option value="面試邀請">面試邀請</option>
+                  <option value="審核中">審核中</option>
+                  <option value="Unconditional Offer">Unconditional Offer</option>
+                  <option value="已接受">已接受</option>
+                  <option value="已放棄">已放棄</option>
+                </select>
+              </div>
+            </div>
+            <div class="school-list" id="school-list">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Right: Chronological Deadlines & Checklist -->
+          <aside class="panel-block deadline-sidebar">
+            <div class="section-header">
+              <div>
+                <h2>關鍵截止日期與待辦</h2>
+                <p class="section-desc">依到期日排序，勾選完成或新增自訂事項。</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-task">新增事項</button>
+            </div>
+            <div class="deadline-list" id="deadline-list">
+              <!-- Rendered by app.js -->
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: Compare Matrix -->
+      <section id="tab-compare" class="tab-panel">
+        <div class="panel-block">
+          <div class="section-header compare-header">
+            <div>
+              <h2>五校門檻、學費與 QS 排名比較</h2>
+              <p class="section-desc">點擊欄位標題可排序；右側可即時調整英鎊匯率估算台幣學費。</p>
+            </div>
+            <div class="fx-control">
+              <label for="input-fx">GBP / TWD 匯率</label>
+              <input type="number" id="input-fx" step="0.1" min="20" max="60" value="41.5" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table" id="compare-table">
+              <thead>
+                <tr>
+                  <th>學校與科系</th>
+                  <th>目前狀態</th>
+                  <th class="sortable" data-sort="qs2027">QS 2027 總排</th>
+                  <th class="sortable" data-sort="qsSubject2026">QS 2026 會金排</th>
+                  <th class="sortable" data-sort="tuitionGbp">國際學費 (2027/28)</th>
+                  <th>訂金與期限</th>
+                  <th>語言門檻 (IELTS)</th>
+                  <th>學術與 GMAT/GRE 門檻</th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">
+            資料來源：各校 2027/28 官方課程網頁（2026 年 11 月查核）、QS World University Rankings 2027（總排名）與 QS World University Rankings by Subject 2026（Accounting &amp; Finance）。
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 3: Programmes & Modules -->
+      <section id="tab-programs" class="tab-panel">
+        <div class="program-layout">
+          <aside class="program-selector" id="program-selector" aria-label="選擇學校">
+            <!-- Rendered by app.js -->
+          </aside>
+          <article class="panel-block program-detail" id="program-detail">
+            <!-- Rendered by app.js -->
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: Interactive IELTS Checker -->
+      <section id="tab-ielts" class="tab-panel">
+        <div class="panel-block">
+          <div class="section-header">
+            <div>
+              <h2>雅思成績達標即時檢核</h2>
+              <p class="section-desc">輸入目前或目標 IELTS 分數，系統會依各校最新規定（包含 Warwick 最多兩科 6.0/6.5、其餘兩科 7.0+ 的特殊規則）自動判斷是否達標。</p>
+            </div>
+          </div>
+          <div class="ielts-inputs">
+            <div class="score-field">
+              <label for="ielts-overall">總分 Overall</label>
+              <input type="number" id="ielts-overall" step="0.5" min="0" max="9" placeholder="例：7.0" />
+            </div>
+            <div class="score-field">
+              <label for="ielts-listening">聽力 Listening</label>
+              <input type="number" id="ielts-listening" step="0.5" min="0" max="9" placeholder="例：7.0" />
+            </div>
+            <div class="score-field">
+              <label for="ielts-reading">閱讀 Reading</label>
+              <input type="number" id="ielts-reading" step="0.5" min="0" max="9" placeholder="例：7.5" />
+            </div>
+            <div class="score-field">
+              <label for="ielts-writing">寫作 Writing</label>
+              <input type="number" id="ielts-writing" step="0.5" min="0" max="9" placeholder="例：6.5" />
+            </div>
+            <div class="score-field">
+              <label for="ielts-speaking">口說 Speaking</label>
+              <input type="number" id="ielts-speaking" step="0.5" min="0" max="9" placeholder="例：6.5" />
+            </div>
+          </div>
+          <div class="ielts-results" id="ielts-results">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- School Edit Modal -->
+  <div class="modal-backdrop" id="school-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-school-title">
+      <div class="modal-header">
+        <h3 id="modal-school-title">編輯申請資料</h3>
+        <button type="button" class="icon-close" data-close-modal="school-modal" aria-label="關閉視窗">&times;</button>
+      </div>
+      <form id="school-edit-form" class="modal-form">
+        <input type="hidden" id="edit-school-id" />
+        <div class="form-row">
+          <label for="edit-status">目前申請狀態</label>
+          <select id="edit-status" class="select-control">
+            <option value="審核中">審核中</option>
+            <option value="面試邀請">面試邀請</option>
+            <option value="Conditional Offer">Conditional Offer</option>
+            <option value="Unconditional Offer">Unconditional Offer</option>
+            <option value="已接受">已接受</option>
+            <option value="已放棄">已放棄</option>
+            <option value="未錄取">未錄取</option>
+          </select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="edit-reply-deadline">Offer 回覆截止日</label>
+            <input type="text" id="edit-reply-deadline" placeholder="例：2026-12-20" />
+          </div>
+          <div class="form-row">
+            <label for="edit-deposit-deadline">訂金繳交截止日</label>
+            <input type="text" id="edit-deposit-deadline" placeholder="例：2027-05-27" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="edit-condition">錄取條件</label>
+            <input type="text" id="edit-condition" placeholder="例：IELTS 7.0 (6.5)" />
+          </div>
+          <div class="form-row">
+            <label for="edit-priority">個人意願評分 (1–5)</label>
+            <select id="edit-priority" class="select-control">
+              <option value="5">5 分（首選）</option>
+              <option value="4">4 分（高意願）</option>
+              <option value="3">3 分（中性考慮）</option>
+              <option value="2">2 分（備案）</option>
+              <option value="1">1 分（低意願）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="edit-notes">個人筆記與最新進度</label>
+          <textarea id="edit-notes" rows="4" placeholder="記錄面試準備、獎學金、顧問提醒或選校考量"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="school-modal">取消</button>
+          <button type="submit" class="btn btn-primary">儲存變更</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-backdrop" id="task-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+      <div class="modal-header">
+        <h3 id="modal-task-title">新增截止日期或待辦事項</h3>
+        <button type="button" class="icon-close" data-close-modal="task-modal" aria-label="關閉視窗">&times;</button>
+      </div>
+      <form id="task-add-form" class="modal-form">
+        <div class="form-row">
+          <label for="task-title">事項名稱</label>
+          <input type="text" id="task-title" required placeholder="例：上傳 IELTS 成績單至 Bristol Portal" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="task-school">所屬學校 / 類別</label>
+            <select id="task-school" class="select-control">
+              <option value="UCL">UCL</option>
+              <option value="Manchester">Manchester</option>
+              <option value="Bristol">Bristol</option>
+              <option value="KCL">KCL</option>
+              <option value="Warwick">Warwick (WBS)</option>
+              <option value="通用">通用 / 語言考試</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="task-due">截止日期</label>
+            <input type="date" id="task-due" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="task-detail">補充說明</label>
+          <input type="text" id="task-detail" placeholder="例：注意英國時差或需下載繳費收據" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="task-source-label">資訊來源名稱（選填）</label>
+            <input type="text" id="task-source-label" placeholder="例：Gmail 信件或 Portal" />
+          </div>
+          <div class="form-row">
+            <label for="task-source-url">資訊來源連結（選填）</label>
+            <input type="url" id="task-source-url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="task-modal">取消</button>
+          <button type="submit" class="btn btn-primary">新增事項</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+const ENCRYPTED_DATA = /*__DATA_START__*/ {"v":1,"iter":200000,"salt":"iwjL9dgBGgneDM77vEUc4g==","iv":"Psg24vj6U24ccDdphl3uYg==","ct":"qc8/VdCI/hPz3RNLip+SSA0okbrTJcxRFWzyWhAaHpIGo+uxxKunvavOz+TzL2HXsSvHgatUClf0oK36txcFx5VlEmfZIIlNDZjA1QjfvxCFW2pXikUvzWFbDWLYu8kx2jddOTmTnFa/g71y9ctL3dwTHKzj0mDY3dTwWNEntPEPaemIdRO072SCak4A48ucONhZTcy7SY6NLb46xqIl+CmhOgIlu4tBSEHlgLt9awMQkFfTA82RdsWSGpXXw8QaxjCJ9coFOCw/nHdmr1kIGyk/K/Vc8Z4Eb0QrONqGfrKl+c33Toqe3IujBjxRCkfq3JkfNx8XoFOtuyB+onpBh8Su10LWThHirNm2W7yVinP1YBmxb5CNWg+/0FlTZK/grY70Crs+O0LIC5AXOfuUUMn2s19Jz0PZg4nHCly0xui5HxItw0xs2IJVk0KcHBV3qFyH/jy/wgAQZX3hlFvMEao8SIgr/JXzVGeWhxEHLF0ur3lzpZZNLfWn7lrtV4+MEHSDra1uzHkiN+7Yz+TCrrsFQPnimMGt8mpbHzZ0/8IyrI7SmOZylfj/0CZSqY1W5Tsi1WSdSrGyneI8+RIgHvBgZc15L289TlreNFclTKy3gVFqBqQzuNw1XZyEvf5AbuTaGIkMxPhrIkUjPr2iUitbe3yw+ZnfOh+LSPnYqxyNrX/iEE8XEzPwJERYkhbrRP+ORTgVh9WkTVNJ+0KCrCOJw5I3zMKLvy91qLwfposFCEw1oJdZ6SCtG3KwFUx4z3vqYPQmSSQnoNKM5FcM0e7poNhhU7pBgSV4iKYB21dMyOKFJUigeuC5AZk9Zysakdgpdj1gfmFqmwQSShpl+HzGr3UGeOxSJukgU6URbtVfBnzQsd1INZXG4m+hAvP+eMfnZAGkoITw4tX2Q6hKXkfjA11BzA4yguNa6t0S+qpWhVr8T93sVivFWo815hmR7zquyyW9VJ0J6eBxJtIfF2/qIv5WfFVqAAvn5Ve2fR1DP21cVDThLflvLRmT0khxa89G/zKcdVGFmfmetPHDN1VOVuz3KrasZpPtutNwgQDnyEtAVuOs5N1izezDu/+/fm+7Xgqkklb62I2d6i00PbtKAOQ/YHXhzcgtJU6IIOOwicCgMnd50DLtB3cZTWCn5xRfJ8QRMa6nwrcJ6XXEwkt7hW1C5Psq/bGSUGTbLsV7ZU8mLU0v474DA8pI/zP9C07uDtze5AXvm+e4OO3PTc1mDe49S/+rtOrWXTTWG5AYEtm7GtkgeJGaJ7DjgWe9fZ7LL5UHfKsxBxO/IlIShBmqlRGVK2FOjCmw4EYzZu5BgoKio4H/KzNBhRbWocSPMHC697G6IQP3Nb09hNBvPcWCrpFAZROpLqBYMY7L+Uw+96KcEd6qxxTKSwRmi96mc5+pvMr/OtxBcQjbO6j3lB7APxEMWKUiJma956hQBU6goFO2DendFZxONFtAyjNP4oyBqMPYqzFMPbReJHOfZdykCmDj+AytMDqy7HZa4TBYmUd0PT/ZguEE2je4C5OL0A3q8KzHQICqOsbvy0PbSsU1mzOH0yv2h+vL+wSpji1j7OYCW4j7RZpUrBgTkc8jmUNjJb7QyiLub3zTdy+teMMGWqZoJa0rdb+l2a5NroART0UINOzBeVkdOVAML3i4W235wX+uVC0Wo1aRJuzNl42Pc9cAv+qRvVlGfT9gfmjfLUi7USY5AFv+7drb31CbCfRve8WIRru05DTvCJVlbhdE9EC9th90vfh1OEAtyOe1KcNlQ0P+jqYomkeqGg/W1YWLnMrXMyD5cOJJbS+HUSj2syrzQi7yxQvXmAc92obN6eL2iJXGZRjzSMm+NLHr3HNFHI3wp4aqS+FLOnsG7iU+BjWiTRKGLGB1zLkgtDyH4rplJ04tZ30hMBc6PA+eJcJ6sT8SLsmbOx4eM7zL7M7r6Syw8w5KgGrk8U8/UjDmwCdAmvCjrwn/MPqGfI8xExPAVF7lhqYd7ktcL+Zc1kvyXUUVXgoA1UF+Eim0y+pLN1qzIKzNteHvm4BQePZoOnztDnwbqd8sPhIg9chPjd3skAt0PNUq1WGn7jJe0utCTH0rD8je0tKxtAGLzmR/UObrrsEP0OAQOcdRhGrmrAL3w7CkwSTdA9Hd9wTGrTtMAQ+6cCV/MAjCP6nLpPYtZuSHqqTqpBKxfWz89VQjxQRaEEX2uz1QE9huK+droRW3vhQ+rDwF4tv/uKT1iAdIfnN9pwCpGk1YAPRUplTCOu54GNDh4dUIIcsomKKeDn4y8y59g0AalLrijBJq306bVR/W/LO9ydx7dWj0ALQAZtM8NesPrx5ui19+4MC/ZxLruLcjQaefXlMNT+p+721QRBtHtBWCdVrdxTE6QyDW47Da/5ohqbnq29nO17D4CqD2CCjQQWnQ6ShCw9GNJ2BJkw9zriCMwhBsbpY7qsJj21a7nlZi5kLcy5Ow2yVV8GO2/Ge5NsgwPE+nXAbxt4qvugelw/xSPKMMIfAEd5EeqJ5Fts1P/QgUKXOdkvVwL84a7JM5OsjSo/M+AenF1lTuqyxAehmSJpcOPbVEiNrw+Q5w8fIAXwoxk9iX+OZaFSLXzKOcMwA+XSrWpkiaRF+24SeMleuJOGi35AzOXHx5PgDbH/PguM/4+cKvR/H4pheXs7Sx1ZihtIPA/hwbNhf5y8V7v0E1CWkioNudwPFw6XF4BKpCmh2BwJv/rMQB8xKeHGpr/6EDikGwr+k6/fvjGCM+Q2wwops0S9+UyVnR0912zX8nwebFNgG1fTMtfMA4kNaZS4ApJhijcLcenAcNZlu4CdlZP69pZ699eINZpRsZ6TKK0yMFQ3oDJRFD4MSgb2EpRlPsb3LkdjYv8W/OZ8jVRTku0sXFNsTZAUWZGacN/B4AuKpx9eSCmhe9NR2A9/Q/xT2BSG76RU4IbCMW2f2yy53V4CEGHn/lC84Zw3KKPuJVCKJniIWCfcvCex/fSdVfOBb+sNBcl4X9aejmFGAyy+GyXEr0yG1gvETTcQHTYq6PYDb4hDILYlqgujxvoaT9Yk3T3pJGBwCBpuGnSEMphkmS2pTDHBwPOEBYDYLokSXPpkzzyvjgD06aSD2/8E4qAuNoZKkGZoecdCoDzIGlkrrdxhOFPHJSgujnPiONrRPByhV/NtGMFi9PoH3jffg1/KLK81J6hrJPF2TccvXgah/aCQ7x/Mqqti2tdTS5VsCiR+Y3fRrnHdbfaLh/0gJiQlidt1nDskvcBLXnbR98Q9tCNngAWIyEbtbAx+xhczBj9C+GcZel7CAn7/9E8tb6Zv+pppaF6zVepWghh7vE0OAhy/HWQOjxrXlIFJHTkS6mujhC46VtBl1z2qnLWv6tzp+y+ca8wb2zPZm2lInjjk982bXb2Ai7YYpZmzx5gyFMbaHdizXZ8Ub52HIiNPEng/omB+LAqcPa2nJBCqamlwBWmvxXR9gbRsE6wLTjcKlXdnmptWjk1IR5fpDQ7PddZwEAf67Blu4gxLSVvoj5NTvTSLre6U7DWcIA9oOJm/qTPJT4SXw7uyf+teF1pch191Xd2+gSSJi38/Qs7CeEKMf0cnL+qL3NMaxtwFvRMicK5N6DmIgvsD4IDwcCHw18tMTHSH9oltVsGQbvXc+sQS64JcWHBuHB2YYgzf+t6pdnuf0jC4TgLhqxY+IfjhCz4BFUBU8yslczQ0iecqRKke7c8DccIjemWyNZ2Ju8Esv8xhd2gmZOwFgA07VqJqP1NS89CzJNqiMEO9jlnsCAe3FEGCbbqWCRRlKcXnHOXzFikoHa9+pKJjcF5kUO+O1MTI6ih2uS7JGYXDX53YMMf2iDzkOGFSkI5+bXqrnSwHDZVjwLxinucHup67tPHhqJGSvxWdEvSkQB1bdekqQehs0nZnWkFpNdi9CE4RpvhX6t/uu3hpDbP9vKLLEquqnxHn6FO1hK+/4P4N781j+nSoOjjBdAr+xURlxzDL7kyA0NcRizUfarKjZflyFtHzwZiJzTN9XsNFmFc0wPZtUmA5cMuzYn+jKwm/FwY/X4NMskeFgXdxSb54V7KmI5lhGf86t3lMmYH+JYa9lUG/DsJIl/S7kfc/r8U3GadnZMzqJhnMTCLHA9rX6WnjoiV0hyGeSygYsIwRSaQCmYqOWJDpk50VqjW6ODQObTcF00t7nryfcBfueQuU805aOOg3/aZoYMowEXfzZVSxoYPqtHSvRDb7ZLggz3yqKObK8hd1S0XVEONpOHZS1AZQbtWOrTpH16VSWIs1rVUvNu7Elryl93IJm4GpjPenWakrMBKgnKLXdRXXl2ug9nUMN6egCFZStHgU6t8Sd74FVNz7+NJDqtyTw+yMP7LU0V2MPzrqVFm7zMNoKUbLcmZuMCxsAIOxRmRA0IwQ01sWxRywvwiU3wKtslaGIVtvmh+WWENWJOgXxBY9DcdLJZuFSOKzY5Z4l8HlxuEhyU1c0EgSovL5hCpA2twQu1l9qAaw9YmfuweIF916w6AhoreKAXrFlnREylTK4U670JaZODQqFUxkLbS8XOx5qOrFkGQFzNZLSkyJAsmqU7qvw/8EVIGm/1tj4u4t62tzSWy3fbBRqDKrCYvifPj+GQNtKfvS2l0tKj6U7HYIuQ2iViA5habyhtf8l/Mr7uswKbmHNuAeVN0CHWJLgT/mVf+w+8n16G/OTRhIlHtnuDzZ9EnIZAjGdN8Bs3V+k8qhS6IzLtwkmX3M1lAA3qykATC3yghmcj7JpMeFziAG0BOUbkav+pwAWxdTsio2b7Udo2OWStvnNmf7Z2xfNuhZYPnKDpy7TM3SoOAAtdjL9DRDtnTET3pJFjOzOBS7Q1uU2S229ZhWZ9M5B0Cd6m7zENicU8hwxz5mtU5hDXr0nyw7yQTpildD7koGFcDHJ1WmIwCZ3eptbuy1IlJYUrugmDeQysbKO1mDpyG7fkZOvYAibMT3l8TtEmGrmGoZ91F/KQg4tK6z0nd5lsTPStMycNpC2fXIUVlBy2y5zhGS0Ih/czROynx5l3jUdGsX2BFJo396MuNZDD4/DOQMwczV80KtDRXtso3aheOjUjGkikEf+nLoQIo2Bvg7f3z4UqP20ynJswHzmTW0gaK63jsmT9wwbwSE7/kyR7SsEsGUuGjPFb6hD5Q3XzxSGbiAEVJ60pacEe29zOrGWGCS2Zh8J4HooIcGZmfbiokNHRj2ybo2VdUVxqRS6w3GcZd+J5pkmBlaTxiHxlYAVr9CheKmfxUBob89p8aPByWcMBwi1h0dD9miV+dziJH47IGEoGsbDLkogE9MOAZGkPJnIj1IEA97bL4jpSWBTEmeE41Q07AgNDKFLSiHRAD+BAA8mtqxO955T06ME2+lhtxBsCsGN9JzJCjBuKw9h5jBYnAJfIHnFUn/YI9kJxN3If9X5u0JeWg09FLyRPFGz4cOyNccg56ID+ouB5PxQ+nT+fpfHfr5uQUu56x4HgOqw51jZYkbs88Sly0cbkgOb/l+0TLhkcJPB9OSHYPuL0w4ifd/acG5ukPKHETXJKNLaeS530j/glbfyXO8U3Qa83ves8H2EJi7HPVDNbUzWWosAqNqJtqKV5ymKKO053g81cmp1NOnxWAiO/mLuMXSeHDqp0ztZpJIGP0GaTegKbUHTvchPmnFf9FgIFJiIvM3c6Wi5POV3QukYVCefgWkyixaRV1u04HFBTzW2YM6co8SklkJ/MMhE9Ju5vO0pSVU74iH9BhxcmplWczhMdQvtq2atlVXoQjPs2Zpm5ThyIoj7WJxWNaMENi7N9Cv1u8uNu20TqtMWsSuP+uxARVtjJn9HeifOVW0Q0b+fX4q+ZggNLjX6y3slcJ37CPIwVDIZ3ro7B4If4tpLrGSK8RGmPblFl1vUzYFV6uWSN1GrH0gu6zFuGLK3OEsO3T2f1PZOhE8qqBZQqzwwWBpxbdzxlFaH/4TEkjmru8PyrS96+u3k807dsnmHB+3Zb4Kv6WqTVxqRb50qyQQUZ9LdwROaVEU9hLrlKfgBlHy0Jyem4G3oWRl1vdxDoOm2mdriErZvN67onA44+6LH/8NWEoofBia4/TQy6lDhat1P7lqbQLhLErVMW/1FKE4SL1tsr9cZZ649BdMqREPucTomUlyEov9CU03Qd/+Anx+ma9jUkBADEUTiPODhOaKM6Y0kzvVxf4nBfpWY5fx5N8PANC86cprcE/kJEb6j2TTaKD+nqc6TiwRxmuecFBdVwf25GKEDexbRjWBSnCyOp6j5LXZx7HDigg7P3v/JS67K6lbtkkO/np2nW6Qvo8+rwSxwmztb4QNMud4/rQYMfFqZjal24/8iJqGUyRLdR9o69P+0rXqz2LSIT1PieuBee8QpGqD1JRWGAS+Dar3AfUa4UuRQx8sapIw6PqPyan2BgwVR/OMXY5R8+Wa0yISxGziOWATIk3vuNhCaA9P4csxYtFIiC69J+IniHViHDgI78r2NF+ArdzlQePAqkNh8PniHgCtC03kPnrlqDWt3jWm9QrhaSAGL4cboys8vFse+nd72aVEaet58lXFJ8t6AY9BO2JQWfB4zXTGQ41+p3cbL+6B1zrNHBnUXtq4ny2GGCymFlzAd68BzbLBV1NNTj1xQap37lMyOEsWyJEbJx+lFqROpCL6B8R/OUwGeLpJNFRxHsrYPa90wkU78flxbBuTgncTKyDkOHeZTqTX8Uz0id7xqtceK7ClMc9Z5FrXwwRx3OtUnNKSaGGYHQMGo+HHWcS/FuCw2qZEz303R5nrC8c5w7WPPSXb/ORZzfNfTb4d71qeTqPl01ftSUB3Uz8dXmjPb0aQxQIG3R+AZUzGqXCnjRMq0nM9QvSUEMvke1dW8UwiSqtvx5w+aSdAx66vnx0ZjvSaip3nB3R55zDPChjXylL4B67WG4mYAG4hI/ELrw2RDZme7dQsOrqZnNdm72RIZSg6gK70/WMq/otUx0/abx3v9j/j7OwQop0O3wRHC7u560k6uL5r7/uRPW7W+9wqUAdEVxFRlKbrsF4gPUzcaWQKfmqT+FWFLszp9Ety2SMvTOdEl9Wgf6XaACHl3BvtZO4oXZOFX/N/sqL6zyTy9r2QC+0tlRa0Wk8F36NxFOBPSopm2ekzTpuTdiyQBV27aRudOzyEAAoPVln24PgzT3JL2wC70xv88ASsahEeEtAi52naudY15kU6cU2+8GoPGeBMNdxGNlxzT/2Ln+9c/fk4Dc9VPyHqyx8mh0QByZXOvHiQjqD82P/Dq5YlneLsqzRig903v27JC1zP3FyTiGrKeRVtZU5QSAvzDQZzAyTn1c0q92sIzK2PsOLd3GLyiL8SFGXUMdv/hcOtFdRdyu5uw+kg07SmcPBdqe2whyDkLc2wvkR/fcYclVSqoKaSRo8UlHwq+0UU8Sow/AH4b0J4/yAsEQsaykRIE/wQd21soFClasdlTqhq6LMzBFILm+2+rltSw6xaVw8orQL/K9j4RaAVIfAYhSsT1/jzTK9ykXHfPaOitRqkx/EmXLxZS6T/OjpIxw1emGCnp6jd79hWAEwbs0yK/TILyzf34eyvJleYTd4xS1qf1cG4x6MDcxjO/6P3d1B37ZwPoGHs9orCEct7o1Y6oaTUN8PqmUaDzyoCnC0YS12rlvNQDbsxuZbdr1vk7K8futxazecgIoFSoxcQZHB+tlrebynKBX4R7n77JJeIxG0ADSjZbnHgCsQpxJE4c75ydKWt+Wj1er/9r069Rb0ratSk+3sooJtqrHEiliyh2AlWXG4/P3bueSfvvpVO9j3ngUB+e9wHGujKIrogYMKKxYhMzm6sCr1TyY8RsYlYYRyo2AG9SQZLUpYte5JldGA1z/bCzUGtf1ygH8IOvK5D5vxN0kyah4UO8A2KNnCookTUkXldIowbYmI4OAs4YV2v9kf/TIpRdFngofeqZiGhkG5k8v5TTnOROKGT+ZDC4lSfj467v2drosuPIcCgTcwGpKMfibWAXcB/kIKmjj6QZjUMEd5IsyMCuM+sNfxL6BMQBoVjyGPyygCAPBNQgHqYv1MEXq5lTo1gwRZ1FUMGkaRwJ7IbBXXU1Dv50oMEM99io0yyHr5sd2RsvNH21HMxOojCXs6DF9bB+5DUGI9DjQvbLf052UwmM3f0Fc1DCfpA6HZP1mDSS7el5AJC+G5Zzi4Mf2BFnudT0ksCoiQ84RHfUp4cLPg1VfT6K2ndlieTzjrw+DYGoXagaCzlYXu7su7Bcmvks1U57H+tzGLr/sTp1Wx7MFGQVxrrJ95jic79bOiRP3q/Ztz3ge8jodHh3UylvIs5QyT2PcCxaE+VHjRo935BY+NY6VCPMHhTs9e7FUMDLaUg8e0A6EC5//VM8vfpoTHYESVwTWcfxOzJZBUXAwiTDlGfi2Zq8YL6YmwZlQSEE5Ix7Z2ZWAo21BvteDnSFcq/Wp0hwRitjvop2pAjN7moJr1IP4T+crh+ImPd7y820IEdmbXZecGTAHjFX9I7Kj/q9H0ENafLIMz5olhCOjex9boFJLgLiI3X6haFuIfQBIHYoQPHe5Dk3S9ilnJmJPOxEyZ/Clw/IqEi2Ojgqf0QuRT3WFZ+2fz/Dd/1uUzwe0EtYvPaFA7pX5pYX3wBtlc1YwiqyokZbHL+hH2QvJNbceV2eJWQdvvffj/RVzafI2ncAx7q0Ug/ZOcfBk2heb7/j+Bk9Xir5AN9UI2cLUjzlZXkdl15eoSeGqByLvanJLrAuXgPmrVLSbPpNqjEsSsasF9clorL40i6zxsmNnqd3H4JVgfRfC2GIWycBitng85Nwy3C56QB2mB9pCNGXg/msQNcI4XpFa6D6aDedpmVTlKYWPsTIiGx6tkLpNiioSF721m4eVKqrJFHn2tYrcEw6NKQG39p0S5Nry3se7Bm05CqLydLiFLBF+Qq8DNY4xlGS22MzGA3tvAvssasySn60znnyrE81xAt58gdKAOAzFkuOLQOUEKL+oyPiFYbf2Nd431MJbl0jOVx1tyGPFMG/sIdoKB7Hh953jyBQGtdo1e3hPFusWGVMq+7MpyplLhA31HVeHpuHZyZ21Xlq6kkD9cAuM6fWEqhrjxvzdZHrs8Bj2LAAvgU1nV2MHEhy71/Fc3c+hOlLkVkSHDu3bjahjTA5t5Ebz18RHZ1BVNDQ+cakSZ9LYZrbcdzx+SZMRudlaKSjWrW5z/kTuDQU4lV7xs2u4shRAlCD5st24c5f/Rp6EWOLKgcsUF3kkJUu2zua6DsQOtKWQLnRFG+8L8Vdpu0YdvCDWmjVpij3YpPXdhsJm7c5hEgDLADrtFUOW4yBdK6Uuf+xvMEjSbhbPS1+BvaLncxkcRWKqSDqN0tBVjuourxoeof2Iu4F9Petk01ll9kSWve5dw87qvAFZ/IkjVSjx3qrMJSUB922pWx8RvotyME7crwcL4Qnzf++3vF/SIpHtbi7cf/FztPRRBFd8bavl4359wl7Fk+WVRxd+qQOkekGJ09+OpRChmSXs8/hBIzYS4b/uUpw0tdZOCQ2EwWcTUfW0ESf37/H1dfZVJI2v2zLbyuNSkuAnNKTZ30/QIuNdcOAPr5Ud8wLNbY5rHZI9cwGurwcv0ghYbUpA+KtSZr06xY7Pb9lm2g/Yd8fB6TzhcT4wE1TjgpoVxLhvbz1RopDWPZpEwqLBaJ2SiYeZYIsY+c6NFoXMPk7Xryy7fidqgvni/JJuG2CZ8xbF7XnK5SijcVTO4ZQmvjE7Ruedd/nk+dUD9rxXNhDbmUTtqq6iujbLCp9CZNp1pWK/oxRJQJe9gj0oq07kifElUSepAhK0zbLbdy7mCzzVMFJ3oBFZqwe4jwDwl+GWOlKLm86Rq2ONlyfM7xLr9Na/8VBnZcZLO5XgmfLwVXqKVU4dR92qRkQ96FbkDX34sIY7BJpbOiw9MeKvFyGoCvvulYAc/88Xf1B83FP5lJe7mg+87BeMH/V3XQgScuHzYGyvjFfb4F2sqafEHlUTV2AenEp6LoXj1Bz90p6PbtnSicbmBz9XAQh18ppm1XqzT7qvJ2eSTSAK6GJsSOl9fKlnVlHAc/RVtFn4MsIpkXnzi16Np0nCqWOnBSqfaqQtCF+x//snAGk5HHo19+5AjVribbV4ndkf3tyduh3G593JdH/5Rd7jPvaIiijCohjWtPgHl9p9SNBIPaz+fEVh0ggIxJvhFPMfnBr6RYJualJT3Jtu5LvgWsILRcMahOyXU2/cKD1fPOdHUfYspDjof/8OdAytlkNujnRETlc2ME/dB31VRz34YhTgc3Bn3C7Qev01zA5brRVia9rUiW3xTyPpOvXTS+Ja20MmjyBw8erQ2QG5zek4Wmk2czjFeUfL19uQSVo6jbtd6fQOUgewfXCCyEq22TJjLQho1Gd4Elv2zZDcnLmQpoAS3moDFowpToYrUHo9jZxe6WLAZLmgj7eRPfRzegWbmOuvdS3mT9kDwxViWNSgfQdnw7SygeJtxmheIZiJT9Ed9Qc45jfCwQPZBg6XOvUg64tpLTY4M2pxmbpFHi8XnruFbYINik3fF0p7L9ebzjmXRlvGR2CCbjUkTngNdm0SJa8+mBP13dTfqRmfaDieQWwG9PjWsGRW2O68h9PtNMfdZ2gDnpKQfEjGBLCz2ih46SaBHxxlfwLnyR+BzPF5PZQJx864E/aONPxzcbT/uVFUA7SY5wNWt4I6DPqF/Pd8OpMAr+B6C0WAppOz5EfwMctghZPv0MWHzr7BttGRaybUhuqO94gRreP7Hqx6dP/TKnZnZSdDkqvezCD2QPTnwylcscRt3CvCX7FbtC+TqMNSKIfbZNEOj+0BCWSd1KVIx8M1hS6UAAg5R/qCFZN1MILGHs5NQwPjbwN3oHG6B8vhTy2sizyRNtlFrkfcAjxmET/sNAVnlqv2pn7AiT22AVRhYirt5uQBZIM90f/gZtycswRRFD7YpVp7Z7EY1qUAPTXDIInEdusQWiGbF+tNL7H1iXrcWx+zfzfG0KuOLKu0GJ6DOF0B4mM6vO/8Ud3Rm67/jHZAKEu6sILg4JJK8EhuK/Ix+XGGFDAYh2l5xtNl5xkujb0hblwdiGWVdrlBM9B4w7x1i/O+0ogDaWPQTyqSZKxgDYk9mlSHNDZRGApF2XuS+7G/H8ipJ6ut8gTFwsg+9s44KlzfuUGGNEPwLqoPrZH3q30tQPEF0zNq2GPLuZ9fLjQ6O+RkjNreD19ftbXGgtyhn7YyPbBa+ZsHs6VXM753j76o/egx0+p/HXmVhfTnkJtx3kb2oLeYqB2Y52YE3AGz2GmFNQ63q3+3NGE5CsmnaB8ZLOOxL7k+Q9oN1Yq4xnx3XCLSo9I2Wt2RlXZHHLxcUV3gsb5pGgR8MrG1Ly1TLIsBVNZSOGyAE07TGpmVzWPI8tgvruWfX+P3Xu9Xdp5Y5rEggOfjhN6HCmSmWYP3wCVVAJqk9xKiI+Ta65eDnpzwaseopQ06aPJmzTOgLYsD8KVQ2bqlRQnbxVOh+LUSG/X7cURa2eervgRuf14uigtzY3qbmsxDs7RucEIF4Z+OWV1Uag/kMUzcSkQyvJGg/JGTp8GS/WpKC42sA1ljkQGOziD40//OyG3IDqwAxiFbbTegJ+SZHn3JjvuOeBwMvHAbNlyD9UVrdDQ/8iYLvAZATR3NLh6IIpJ/IAPwiQr9Fs9Xct0kMQwk6cFYBoD7UZOx/DL1qqjTR3DEEJ9SizNFGfUFj+rDEoI4a5rjgGOW2P7W69s7ErG11sw5Xr21qDjga++IL3CZppy7cbhPkTDRpsl7y9N7ALutskVROrM19xp1zBLEf80SJU7ACdWAm3J6PU5sq+n8Z58tOC/f3SKdFkReqQky05xmC0iBDEmN/fqj1tH2nm8iSsiNVtPGxzaTEUPuaUcadG1dWS9LdXQc8bfteu4TyXwTMiJIi6zkmRIfpcy9EMloOTtl4ZDSdugKdoRwSlPqPwRI1I6BvTj8nv4scA/4jjoEbREMxJTP201JB56O2KmGjXGwN65Qy3gNTjlZ8eJ+fOATgv+ZKmzOTGB98hfUXu+oTMv9+ptSIg8IrSvxT68lklGGWNdSwixuiyhSEgv4zi7HD4TqvFtFMUSDDM+2xOis5XHhroAK8TYKpyRfE9CVhpLr6CsNsEhbZEVcs/9HWMZ8Y3ra/biPx+rwG30kh9anyRFqtPPEwmr5eN255qfCgNg+7m5xdcvK609dZ1EIztqQ1xehLZj+22AUAGx8+dRt7JXMIFXTRdhsE5BkS0bC32+Q4t4Qy3w8ekoG/psMMwMVwRHbet9/X0Xg3HAU/ZEVxHM//iIVGmfraqFiTURysqkrrFA2uxw9j5GpPdPBCMzYf/9TGmWcSQh/yC4HqG+6Hgg1nthY+1k3w2M7pbDnH+0ZtlHKywSaviCXlHnCmI79gAdLpIN4bZTbPxUUMNQqHEH9nHKo3buZwy1fjW8a9M68Y8Zv+o7kgVUJiZM0r7D3c57ub9u0TS58xcYZEkqfKF3OCDVav/tQUu8K9MORcF3m4obUciCiJMNQlh4wvRhDbDq+3jwiBIgnjUACediUU9JrfGlRYb7ClXaHK5I1Hwtv/nPGSNGiAsSf34nNjzwMDm88o4JJlAXjE7Tp/1tyvtLl4gwAMrzpcpOhGAG0igY8fwv8tJ/HFwGp9NykUB3+1LVFEKgDfcHVcnvLmaU85cvHx3zLCC3+EKQ5FLjRIpE0bkqlEsVCboF4d7ypyLQ4G0SS91xAzXn4fpLxkh72d4qhdROMHkh5etHdv8RQX7QWDGHzU52pQ+wtlzXBGkpR7U6QwVhJg8uCOfZf39ZUpK0YErBoq4nmLR518IuBje2VnsRIkSUy+LqYjzv608PUMOKJriDEyY9/d1AfBdtbRIt8xIpc8hXWzdsnrcOoiSjQAbNxPx+/zISF0uMIxwRaTUlsp1k9rdXOrEFTqgSULz09jnJgMYmZVRF11+0y2PdJdP+3eqtH6Liq4k4Nu2YLalzRSCCfHLGPLIZx/8lYCcGcmt4w51oIEP+As1rCL11r9EUDa5RItoUX5keHE/KmA1u0Kyyx5752TUXzPrBiYN89Ozw0xI33G2CMkjgLDl0R912dzAWdaxU8nuaf+TYZwEYzRIA9dMGCv8q9CGYYpqE30L8sw1rIEAlDEX8FB+HSOQJyzWpxr7+ayznInHk//An5E2PnepN/kZp5awdT5FKQXckDOiAfGnW+DT+ZF2/rTx9a4Megl9WUt+6Nt4zXUsw7CUablqM4Uze0dePsESffEUaL0ZmStwqI2/E1bkvHcpAxQ9zwD4PM098ab4Z/fD9lJ8sNMM8D4vqPnA8X03aVkMw7G2Vyk2At5tDjY3l3+HGxLMXYXVrfXJOpq0ZytQ0sTUEGLXyNMGg/z0kQL8pV5rYCUFQ0zYCzuj6VqWf06QCJghqrBtIqyfyn0nVoS/vQK//P2xtFU86vDRIBYhFFMBgxvTrVtaWAHfssiJBehhzt5K5D33BROMCjXPQH39rM8mCrKK1JiNpxt3HxtdwmN/YM8KZB7PQei8/MYs31lDeEXXG1mmg4MSjwnRI/Xa+r6DaiVTG2/yuQHZiLGua7HVNBp+nvjfczU21D5O/8kR2LgtFegWvnXyiW4+MzxCuZ48DZCtzvPqxSew71iuaXJ7DLQzX0OzCNcX+uPCV/BWOdJXajwl5I+HOHzV+fPhpsV5ZA9WVzC1Is+B5zEowVAYUAnwv9iq87SMwEK7N/YjfJ5TO6bKiFIPUO1DIyn0kmBDEbp+K7vpK9u409nT2V4mq+vUtzkljO2E81EHEN5eh+VzVlnKCqeWi9dDulVsWcJLu/d0rWPl/GyzandWQBz1eC+BllZ5C0R/6icgqqxArNkzD1jQpUVr2wgvs3+510O5PQkdSDLcf6CecsdyTVWgiwJjRFfzmL+x2dtKOChN/tubTKqgmX5gvbmWONeEePu/pP38j5KZmcIJ54pNZwPv+DY2CdpJl8oyAUtKjIeK+65m81fU4bUnQgh01pWY/nQ3qzofoRRpJenCv4JfO1TpDMzFU9Rew+vltjsvRm5vtjWXuI6CuU4h4RIUWOZN7+7oYkm5gEAZJzGDcZmzm4dX3HGZV1Gpf/Ibb9JVIvI3sxf20aDAtY4u2xGOx2XPhTP2NohPLBTliw2c2QIQTbYopltVnyVH21ltcjlwvxmIMiv49Ezg46DclwzOz9x6zEiH4LLilLMMOFfJrtwg9oHr/AtQuRSGBjcm0sfUz487piTAAyZgirk/F05Segx4bGNOmI/sHFPLIkHOGpkmxZkhwKRmGJGMwO0n7ZnpaD4JWbKtpR1oww2wVYVuEr70eG5xv2F1+dOxvb1Zt6086y6+ueaf9SKtnIwilryyOtaHt2oDjX4iothplGis+c8GmYFXsMj9S+lGaWlkwUYQeBW7+ytDsZGXtH5UJNDf7ri7Q6JaOyoxTmgpK9PVHPSOmC/zoVTNEVIKaUC1N4crLElaUzQ8DtFYl8GBWVfoAAE6oIxgY2m4JM0F+4GpskIo349yS/HS7Y3UuTarWEDB887DmIM7SICXvp5hm1AOqmSnIEHLu2d0CSTdWXOwo4F3CxqhmMPjXTeRv3qlK8YbL86tEamsSSh9nnOyND1LMCXF1agEQNpVkseUojnCGBMamFW2MK3WviIuD+PDGR6E1rwDSvz6eb3dsM7PoIZm1o7q+OZM/U5AR5z6SJ9i/0kpo07TREyIx2S9anNGnp8uB62DHQVz1yfWNQ3oCJ2m4jo4ms5JUvTr+7Rq0m8cyiOD68r9U04j06k0k4Ls9I8EskO3URcg4v0R6LdR5AnqkUghKBTGvamfbKIpvJQXkLcYjI0/9o2mNr8uUtDkGh6G8WKa17hdgJJPFZiJyyPnQ85kL6VkXKOm30KTf9ydKz8j8izoOZeos2h+4rM2No8iRpMvVaSUv4N1XrJryLRark8Z8nPC9e+eYnW7rRYD6Ohn89rbXhCUMsga7gq/1vAr6y4K63joealVSUroa9R4X5xP1a86fDk+G+OLNue2bro3fB8S+jnfeiayoBcAj4U87Ac91c+rDHasHaF0EtTRiiuWC3qbmJ6Xf7tZJJzMvToJbZCJpdrI5MorAWT/4VkI4yWljxs75CHjCljO9Wl2poiCx3G0m5JYjHeAipP3/HbFxSM1DiuMnoCR6boTYXJxQQUJTkQ481fkbAcaBliJSPBCbpxO+A0ct98X1ECPJwQRN5q5udbuV0cMXouOf5OjCeBcNK+JVH0oWd62v+8CslLmOW28grR0Vb7VGAoYj7ATD+UmTu1hj45O7yXgDENOVeQHtGnAH+F+mAHWsQ0+amYfo4dk4FUWe3n5Ts3ocvSV5IxW38jkEDirWwB6ZEGB/e+Ys5GibrSIBHWELTesA/gch2+kS8mzyGSwgfmEuewNxnlUY9Jk/IUxzmZ/xtQZ2nsm0yJ2XSyNb1/u4exN8zu7LDs4/L11kpTEKoW+2vbumm1vHad3lcqPf3imE1VvbQFY5VTKhzlbOUlmNefhYGopF0n2m0X8v0Jr3Z8+ZWxUcnAMseOLj+uLB8KtmFeR9UgDL3USTR3SWufba4XcE7B4eHDR1x6iE8ET2ZuqKI4J3d85cuy1/758incR3nWMtI2DdpcaisYT2+kC+u7Drj0Hjr01yx8jE4YpYztPLpVjV8RAnWlQtPT046EIBjeOauBFSbD3fU/BL2VLz6xFxaKya1in6BsZx/9ZFpLyiJ+iJ/4w1ccGON3b23Y5qXZUYa11Kc0T/2cpqC6ymAB6RTewpAi5/OiE9R/ZehHFPdkYFDNr5z6Vj6UNBQ+H89IHnhs/6HhYRoN8RVZbQnUTinDLl9BuuVkfJILyzYd/nPy/JW1x9XQbaShRwJyUpuAz5VZAw9NycaBFt2yI/JMZ1FNu/0VfeOseFkK8vaZGT6v6OpUh/p47oDgl/qkT9b3uLKhnicPZ3WNJu1f+/4gFKN44cOQnvSuiPAWcLpYcLRwFrM0BJiB4504Fu0Gi6anfIh+hmx1/yiI5eYC+eUI70ROMbJIG2Y9PBEQkaM72xPLoLrULLQ9g0g45crxrf7AVxMF0haAu0ubBr+ukyUtY1/x3u5BFu9o8Gu/81Ws9BcUF+fwgffjBDxaagQvZd97Ld6veLnKZVWz+2OtjK4QMNefCpEoz5gnpXlGCbAIe5t+/Cm0M2vIc34w+hYwTjXlKcJHPrYk9uUYd4y8UWyXPUT1BImRWLGJI6sU0VbUAxVmmL18k6IplQRhCnq2dY6t8XMPZ36B48aJc0gNwuv8jr9Mowi1e3+mAY/FqTrfr92f25QVQIJmBaZUBDlBQkQOtNHwR50CsofIXXhz26nKXZb1LSlECdLOkHfGR9UL3YMQDX/N8gzg3K/buLfYe0SVJxTwxXdWkVJDtlHAqJBJN2kSju3ZKoR0PK74TyYDpegDzPxF/iwdwupNIBjkBVBPE8vsu6Q9vTzoN2kOozTxvtzL1qZU5aH9qUxOj4XJcwor+e+7nGF34IaZjDQQe9INeA5uXR0f4HM0CpWsvJx5NoV8FR8MAeYROkaVdrnjbsuDnFwfWFmO08DaQya/UZDuaXSPBotOY9O9fkiWMO7ai4ydLt14wmA0o7VGCwRYHsdHE9X2FBniHhzkDNxqhCgcDNAYD9vcARVxgKOhsSYvIqtM7OPFnvLpjH7oMorP5zNzOZjYuM3K+TgSb0AZnRM4ZBlN65TTpN4wCsmHWjtEv+3K1fN522C3+CRWJM+YelJWzExNm19FmBMWmUuMmmeBRs7Y8mCoS4zJFYgc6KsmzI5UVs/fCgE2XdnVFFDbBhx82cuRUkh6EB4kL0G0O3CewYeL12G6OWcoB2bWN+8GfWWbM/gbvq48qJTmJhO9ZJw3dRs4Avhl5/d7pOaxwevPmYI0rsJGbIGuVYNSU26rDjrY/tg+yC+ZKyxY3alecoqgAnlt6vVrp+i01pkJS1i3U7MhsDsJUq8mlFacxqI8m4cdx03Owtd1Op5u8wR+14FwGNcjvqxFJ3sngGrlVR3+UMMDau9z8rtDHTpDVTgBcLYBL94EWc8xjPZ7bezU405TcNp+3n9Mqy85xMGbEOnf9ekub0M9UfKuV+bLNqpqLyPN7vDct29PTwnhGGwF8BeJM5PfSmBBekt0NDxkroBWrH/XaR+C1XQusZqV99u13Zwed0fIMM//0kVpwaoIfyIOaSnmXF/XcjsVsG+83zNFE5IrLAFbNrtvFfFW+BpVYPb6cVUxLW7YyQsHNtZZL9u63utYYkq1AOqYSDGGEAlrKDgc9GZ+CB5t4jkOkqmNAzyha3ig2UFlCDA696Ze0ysrfeFkPl4Y0N2zR8zLX0eNTMZ0J8dvSq8yWqkVJdvGSvUTzYG2ITlXmno4e41HV6thdaUBhPeTQLZEjbhzew3B+300oxlUwd+0UhIeGGqzbofCa6XVJ2VUZGXx8/i4Dbh45Ym+PLbwWmjkc4TIKRjfHzf4J4iMklWCAd8iH4Hp3spv5GQuf7UXx99YEY65y4CTu+9tqFG75H5nMdgksK9roRFVHWXps3H9KMRxLxemJHPUAa21eOeXorFiwYEZi2TixaXOXbq2w9lzkaLTcuueWuSYowXuAm8ZBhFkM3Ccxsy+N5tBXh7PRq5YFYbZ9u23UyYMvShZ+qvelTJZGfwzErR21ji/7FaYfKrJnW5cVUV4iA6wWChL5H0zaLhAKCgCxefDTy9w6Da9r4iN9ImIgkysk2cVERHfsePvoGLpYMEw0uiLpAoKdzKoNUIxxUj4BeJgF8XjucH1gICt5gTxRHM4oNIQwS5r+bqhv2MmRObY2c+pwSQtz/+HoovfSIwT8IhFuhoCaEjfgdRGAU0cidogToXDyOL0OgBOwG7rpVi48n5lPn8LS0tXMwd4igS4rzA1yXyDhs8/B9Tehqq+81KCpr6npXr+1SIbQ/9RqY7SAJtbTtdUQAb3FVcM3NRzWzlzOuIMS2mXE52TcSkFoHpsqccZ6NlWMTSDyL8XO9y8zG44H5YRLyvxBOpLReqVSVbI5ezyTJgl6bkv0KxgCsgRXbd9v/moVb9O4POC+2jjvtQAGu06pNNFajg5rwtZ7aJgAxe4Kq8SGBu6bMHULqcbFc8I++LCLb7aWiypXP+WwhG54eNdUB7RNwEIR3FTmmnvav4Po96a7+jF/mJRAVS6+afgS99yxyayEias/558sDO+D7G7Ss63mrybIK3kDlFGgvmLYFqF6nrK7bBfZXsSDjjCefdC1Dv5F8tTQky71Qqpblg8xj1dWlr8hpXl3GM07jzvqMZQfkSNKqG8oY1iIlbOyYHG5kqEro/f/RCcuc+SKGmBpH/uIKW0XItMZXcPGsSzFufbvZkdrKOfjlOEPAgcU+aiV0Kg/5R664TwVjPayILFhUVnQ5l+H1A9AK3WCNUd2tXK7zUsMBWfiGH2FckLK2MQuuyomFwT/0+iphwScuJQw8iENU0ykpj6XhstiXDO7tIyeolXsJ8Yo5OBF8RvxiwqCCasXVXzqrhampep/jUpxwp/qthEUyvtzMuKtmsrDj6brTcm3E7c080dpoo0472OLpzWpa+Xh8GQC2phbvjklPiMkPhkaj0qDr4LGr9dVZshaoROFvYInJxpPqDxtKOxosYZaHId0cRVPtAdVp+AYc9l9BGvfUxr+xJfti75zqmYzWJda2M4od8OLYBOqoe6iWEaR8fzfNyfTqlztHEQ7roRpmcuA0/xp4QTRn2t3w8BF6T7j5+XwUeD7htOXC7ZW7t5QGve8lSLnTChoryqL09zw+SaDrNgptMWQyoti9r5J1MgkdEWMF/UUGiGXIhDFY8GSIbZw2lyQZfJza+nBTxxl3Xy9pmVWh4AmnPq13REXpQvPBHFWdAGZhY/L/BS7Rfud50VCTEZJy6zGQH7XwTwKj3k1uTY4lfutrCUbrfejS0+/c5oVdu24QN7QQ0l2o8tZ/5JIyYem4l7ivIvWpOTx99S9KX5hpAwnv/IS2fpmfC+m0Vexuga1U2xISjI/RasvCGyOXdWL9VVN4Fgj1/rck71Xv3cmC2YeJ1osMhvOADW8+xwGHKbL6P4ES9Yoz3Ib5jNk3FeAkcekyv4UeAN+4D9/Xx0imVFE5ZkCXhc74ibrggn5BVk/LStbmixbROozH2XoqHM3OmMHpu6OpdfK0m7twfFEqHyYpwK3tsxCtWj0D4tDws/ezhfMNUVvxRmcMYU/Q5mM8zSkjTGCq8AdrMDDqXw1t6ZcT9TM1yVeolLcJkb7cmffd/1iz2fvlCjGW6i71B08KVIMFhWn2v9GgNayHwwmlBYWybM1rkKcJda+KOCmXloHHoP/QALAZLeKjuUvPaM7ww45uUhQeZDTwyBU5W2MJeVxDTaQ+NTnTRf2U8M0S/YsRMNItFPCqZtsHCD1S5zzaIGMve4kQor51Z+V0f7R5T4SMffPQVxTmwzZCp8F7qfNgpvPcRyinmyu+tHNyk96S5kJb6f9TVkK5TIqsNyjxz3O6BuHRfjBQhwpj3uGInUX7H61PgUgX8K4KC1eYSEMi7PoLygsgsoqf/VQhdLm2ADSB8clr6tZZQV7OTwHVPWP28gKmuVFXTpfrs2JqV8nFRU8tpb+aegP9PuCBl8FFzE6SXBXW1GipYrjP4W3ePbej+oNgdZDEcbJQ8uhvTG60r2ZH2J4UpYWMLBSvnPe6D8wstR4CB24UkYheZAwCcJHMDZMl2Af/EEeG1hQdg/TGwcLHXz1z2L3OUleAFu2OiWyftQnG5YOSfLGbuvMWrEbFqNFL1V3VH3n28QWKyOha0jCAE6BQ6KPjsC2swODJqCiL22SNV5miidAHqmh68CbQZ2qXmLN3k48iIqZowuCWLvIVhepMcVcPpcLGVVyZs5UYNKzplQIrcXiJng25rN39b0wH1I+ydRYQz9zv10yTh4UZiAGTFJYhqLTBlvWQ9ZVaNXAsjntXnuJJIvdfo+BIYkKthcHr+DFABlByiGxcYU0Zkm8UpfOoGzlUSXXx0kF55N3iJOAHcG/knIcfByk3cPGzmlSO5kCd5+n20pNytdkQhqtnYWCwQ3X+45dIFw67y2H5GnKedvuzZ0xLthT+eIcn4YTbrs73NbmIzwD+enImxHx0ozUrmGn1I3IxJ3HOBewCCLwkJghSDY392TYQdKHdiUx09kB27lk9k2Kfs9UtHtLZTmRs2yJqPtpaxqW0tO9BAAlBDh+qOOzNXe0W8hLnFuQmFmbd6/aXCL/KVdsiQ+g6htWgQB0gMkysjJH0/npHul7xXJ2wqGqmACpOZQB1DKms4p3GO3lB2LT3QSKixo5N5MfA/PNTvWdpQydukDgChw1iRcGrdxjLNNKGnSNcYsp2ixwsAALuOiaS1IOEfh1VvKx1hTzqzwH/dtBbQ1f6y3IxlOmvuwR8mHBjiQ4hS1IJ95oSFTkjFmhWMXRUdBG3XdvZblYeKDo3XWFznBEBPhvEVp42g6UVNMhuuRG4oMXE1GaWGivHzL0XuQK01WS8y3ZBMIRimfat93hXef5/ucyCDs6eH7hZeTw3a62op8p6chJOZUyg8IhpMt4v9EEIrJfzGf5m262TQhHFeAKgTepNpfm0h7qODM1aFn+sruoSkhJ+OvsmNiihr3SRwvw9NA3GVK/qClgybfSYS9mnT6rcDOpbPSFDmdwJgXdxzTjvjvpg/AHIx66g8TcjuJsa6m3wgYW8lWVHdWKtP7U56W0O2A89rkoGXQ9yxZ2oGDOHwG/W/uJFE+C43PuA3qRIqwYogugzqtmxQeVg+UL0QX8huGe6gA4dhQWBdMMnx39g8hCipnHdEcgcotklwgb1OV+ZFgLOh3zcj4IU2cu8wCChFpSTLs+Qajfg4yCFgEc9LLWkMY9/TOqd10vMf1Sse+PhWx8A5RLva25rppQDvCSbfSzU7iBa7OfUnPEBFwaAbEcp7qTkZsRLp","mac":"G46z+zLApR053WrfTLFg3XpGiRCw8cpiXT/QGqWVVKo="} /*__DATA_END__*/;
+
+const PBKDF_ITER = 200000;
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function bytesToB64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+
+function concatBytes(...arrs) {
+  const total = arrs.reduce((n, a) => n + a.length, 0);
+  const out = new Uint8Array(total);
+  let off = 0;
+  arrs.forEach((a) => { out.set(a, off); off += a.length; });
+  return out;
+}
+
+async function deriveKeys(password, salt, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, 512));
+  const encKey = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-CBC', false, ['encrypt', 'decrypt']);
+  const macKey = await crypto.subtle.importKey('raw', bits.slice(32, 64), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+  return { encKey, macKey };
+}
+
+async function decryptPayload(payload, password) {
+  const salt = b64ToBytes(payload.salt);
+  const iv = b64ToBytes(payload.iv);
+  const ct = b64ToBytes(payload.ct);
+  const mac = b64ToBytes(payload.mac);
+  const { encKey, macKey } = await deriveKeys(password, salt, payload.iter);
+  const ok = await crypto.subtle.verify('HMAC', macKey, mac, concatBytes(salt, iv, ct));
+  if (!ok) throw new Error('bad password');
+  const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, encKey, ct);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function encryptPayload(obj, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(16));
+  const { encKey, macKey } = await deriveKeys(password, salt, PBKDF_ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-CBC', iv }, encKey, new TextEncoder().encode(JSON.stringify(obj))));
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', macKey, concatBytes(salt, iv, ct)));
+  return { v: 1, iter: PBKDF_ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(ct), mac: bytesToB64(mac) };
+}
+
+function startApp(DEFAULT_DATA, initialState, activePassword) {
+  const STORAGE_KEY = 'uk_msc_2027_tracker_enc_v1';
+
+  let state = initialState;
+  let activeProgramId = state.schools[0]?.id || 'ucl';
+  let sortConfig = { key: 'qs2027', dir: 'asc' };
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return clone(DEFAULT_DATA);
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.schools)) return clone(DEFAULT_DATA);
+      if (Array.isArray(parsed.tasks)) {
+        parsed.tasks.forEach((t) => {
+          if (!Array.isArray(t.sources) || t.sources.length === 0) {
+            const def = DEFAULT_DATA.tasks.find((d) => d.id === t.id);
+            if (def && def.sources) t.sources = clone(def.sources);
+          }
+        });
+      }
+      return parsed;
+    } catch {
+      return clone(DEFAULT_DATA);
+    }
+  }
+
+  function saveState(message) {
+    encryptPayload(state, activePassword).then((payload) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {
+        showToast('瀏覽器無法自動儲存，請用「下載獨立網頁」或「匯出備份」保存變更');
+        return;
+      }
+      if (message) showToast(message);
+    }).catch(() => showToast('儲存失敗，請用「匯出備份」保存變更'));
+  }
+
+  function showToast(text) {
+    const el = document.getElementById('toast');
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      el.hidden = true;
+    }, 2400);
+  }
+
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const target = new Date(dateStr + 'T00:00:00');
+    if (Number.isNaN(target.getTime())) return null;
+    return Math.round((target - today) / (1000 * 60 * 60 * 24));
+  }
+
+  function formatCountdown(days, done) {
+    if (done) return { text: '已完成', cls: 'badge-done' };
+    if (days === null) return { text: '待確認', cls: 'badge-normal' };
+    if (days < 0) return { text: `已逾期 ${Math.abs(days)} 天`, cls: 'badge-urgent' };
+    if (days === 0) return { text: '今天截止', cls: 'badge-urgent' };
+    if (days <= 7) return { text: `剩餘 ${days} 天`, cls: 'badge-urgent' };
+    if (days <= 30) return { text: `剩餘 ${days} 天`, cls: 'badge-soon' };
+    return { text: `剩餘 ${days} 天`, cls: 'badge-normal' };
+  }
+
+  function statusClass(status) {
+    if (status === 'Conditional Offer' || status === 'Unconditional Offer' || status === '已接受') {
+      return 'status-offer';
+    }
+    if (status === '面試邀請') return 'status-interview';
+    if (status === '已放棄' || status === '未錄取') return 'status-declined';
+    return 'status-review';
+  }
+
+  function evaluateIelts(school, scores) {
+    const o = parseFloat(scores.overall);
+    const subs = [
+      parseFloat(scores.listening),
+      parseFloat(scores.reading),
+      parseFloat(scores.writing),
+      parseFloat(scores.speaking)
+    ];
+    if ([o, ...subs].some((v) => Number.isNaN(v))) {
+      return { state: 'empty', text: '尚未輸入完整分數' };
+    }
+    const rule = school.ieltsRule;
+    if (o < rule.overall) {
+      return { state: 'fail', text: `總分差 ${(rule.overall - o).toFixed(1)} 分（需 ${rule.overall}）` };
+    }
+    if (rule.warwickSpecial) {
+      const below6 = subs.filter((s) => s < 6.0).length;
+      const at7Plus = subs.filter((s) => s >= 7.0).length;
+      if (below6 > 0) {
+        return { state: 'fail', text: '有單科低於 6.0，未達 WBS Band B' };
+      }
+      if (at7Plus < 2) {
+        return { state: 'fail', text: `僅 ${at7Plus} 科達 7.0+，至少需 2 科 ≥ 7.0` };
+      }
+      return { state: 'pass', text: '已達 WBS Band B 標準' };
+    }
+    const minSub = Math.min(...subs);
+    if (minSub < rule.minEach) {
+      return { state: 'fail', text: `最低單科 ${minSub.toFixed(1)}，需全科 ≥ ${rule.minEach}` };
+    }
+    return { state: 'pass', text: '已達該校語言門檻' };
+  }
+
+  function safeUrl(url) {
+    const u = String(url || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Render Summary Strip
+  function renderSummary() {
+    const offers = state.schools.filter((s) =>
+      ['Conditional Offer', 'Unconditional Offer', '已接受'].includes(s.status)
+    ).length;
+    const activeTasks = state.tasks
+      .filter((t) => !t.done)
+      .sort((a, b) => a.due.localeCompare(b.due));
+    const nextTask = activeTasks[0];
+    const nextDays = nextTask ? daysUntil(nextTask.due) : null;
+
+    const avgTuition = Math.round(
+      state.schools.reduce((sum, s) => sum + s.tuitionGbp, 0) / state.schools.length
+    );
+
+    const strip = document.getElementById('summary-strip');
+    strip.innerHTML = `
+      <div class="summary-cell">
+        <span class="summary-label">最近截止事項</span>
+        <span class="summary-value ${nextDays !== null && nextDays <= 7 ? 'urgent' : ''}">
+          ${nextTask ? escapeHtml(nextTask.title) : '目前無未完成事項'}
+        </span>
+        <span class="summary-meta">
+          ${nextTask ? `${escapeHtml(nextTask.due)}（${formatCountdown(nextDays, false).text}）` : '所有待辦均已勾選完成'}
+        </span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-label">已獲錄取 / 申請總數</span>
+        <span class="summary-value">${offers} / ${state.schools.length} 校</span>
+        <span class="summary-meta">Manchester、Bristol 已發 Conditional Offer</span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-label">待處理關鍵事項</span>
+        <span class="summary-value">${activeTasks.length} 項</span>
+        <span class="summary-meta">資料基準：Gmail ${escapeHtml(state.lastSyncedFromGmail)}</span>
+      </div>
+      <div class="summary-cell">
+        <span class="summary-label">五校平均國際學費</span>
+        <span class="summary-value">£${avgTuition.toLocaleString()}</span>
+        <span class="summary-meta">約 NT$${Math.round(avgTuition * state.fxRate).toLocaleString()}（匯率 ${state.fxRate}）</span>
+      </div>
+    `;
+  }
+
+  // Render School List (Tab 1)
+  function renderSchoolList() {
+    const filterVal = document.getElementById('filter-status').value;
+    const container = document.getElementById('school-list');
+    const filtered = state.schools.filter((s) => filterVal === 'all' || s.status === filterVal);
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<p class="section-desc">目前篩選條件下沒有相符的學校。</p>';
+      return;
+    }
+
+    const statusOptions = [
+      '審核中',
+      '面試邀請',
+      'Conditional Offer',
+      'Unconditional Offer',
+      '已接受',
+      '已放棄',
+      '未錄取'
+    ];
+
+    container.innerHTML = filtered
+      .map((s) => {
+        const stars = '★'.repeat(s.priority) + '☆'.repeat(5 - s.priority);
+        const optionsHtml = statusOptions
+          .map(
+            (opt) =>
+              `<option value="${opt}" ${s.status === opt ? 'selected' : ''}>${opt}</option>`
+          )
+          .join('');
+        return `
+          <div class="school-row" data-school-id="${s.id}">
+            <div class="school-row-top">
+              <div class="school-identity">
+                <h3>${escapeHtml(s.university)}</h3>
+                <p class="school-program-name">${escapeHtml(s.program)}（${escapeHtml(s.department)}）</p>
+              </div>
+              <div class="school-controls">
+                <select class="status-select ${statusClass(s.status)}" data-action="change-status" data-id="${s.id}" aria-label="更新 ${escapeHtml(s.shortName)} 狀態">
+                  ${optionsHtml}
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="edit-school" data-id="${s.id}">編輯與筆記</button>
+              </div>
+            </div>
+            <div class="school-facts">
+              <div class="fact-item">
+                <span>QS 2027 總排 / 會金排</span>
+                <strong>#${s.qs2027} / #${s.qsSubject2026}</strong>
+              </div>
+              <div class="fact-item">
+                <span>Offer 回覆期限</span>
+                <strong>${escapeHtml(s.replyDeadline)}</strong>
+              </div>
+              <div class="fact-item">
+                <span>訂金與期限</span>
+                <strong>${escapeHtml(s.depositDeadline)}</strong>
+              </div>
+              <div class="fact-item">
+                <span>國際學費 (2027/28)</span>
+                <strong>£${s.tuitionGbp.toLocaleString()}</strong>
+              </div>
+            </div>
+            <p class="school-note-line"><strong>條件與進度：</strong>${escapeHtml(s.notes)}</p>
+            <div class="school-row-footer">
+              <span class="priority-stars" title="個人意願 ${s.priority}/5">${stars}</span>
+              <div class="row-links">
+                <span>${escapeHtml(s.applicantId)}</span>
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer">官方課程頁</a>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="view-program" data-id="${s.id}">查看課程特色</button>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderSources(sources) {
+    if (!Array.isArray(sources)) return '';
+    const links = sources
+      .map((src) => {
+        const url = safeUrl(src && src.url);
+        if (!url) return '';
+        return `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.label || url)}</a>`;
+      })
+      .filter(Boolean)
+      .join('');
+    return links ? `<div class="deadline-sources"><span class="source-prefix">來源：</span>${links}</div>` : '';
+  }
+
+  // Render Deadlines (Tab 1)
+  function renderDeadlines() {
+    const container = document.getElementById('deadline-list');
+    const sorted = [...state.tasks].sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.due.localeCompare(b.due);
+    });
+
+    if (sorted.length === 0) {
+      container.innerHTML = '<p class="section-desc">尚未建立待辦事項，點擊右上角「新增事項」開始記錄。</p>';
+      return;
+    }
+
+    container.innerHTML = sorted
+      .map((t) => {
+        const days = daysUntil(t.due);
+        const badge = formatCountdown(days, t.done);
+        return `
+          <div class="deadline-item ${t.done ? 'done' : ''}">
+            <input type="checkbox" class="deadline-check" data-action="toggle-task" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="標記完成 ${escapeHtml(t.title)}" />
+            <div class="deadline-body">
+              <div class="deadline-top">
+                <span class="deadline-title">${escapeHtml(t.title)}</span>
+                <span class="deadline-badge ${badge.cls}">${badge.text}</span>
+              </div>
+              <div class="deadline-meta">${escapeHtml(t.school)}，截止日 ${escapeHtml(t.due)}</div>
+              ${t.detail ? `<div class="deadline-meta">${escapeHtml(t.detail)}</div>` : ''}
+              ${renderSources(t.sources)}
+              <div class="deadline-actions">
+                <button type="button" class="btn-link-danger" data-action="delete-task" data-id="${t.id}">刪除此項</button>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  // Render Compare Matrix (Tab 2)
+  function renderCompareTable() {
+    const tbody = document.getElementById('compare-tbody');
+    const sorted = [...state.schools].sort((a, b) => {
+      const key = sortConfig.key;
+      const diff = (a[key] ?? 9999) - (b[key] ?? 9999);
+      return sortConfig.dir === 'asc' ? diff : -diff;
+    });
+
+    tbody.innerHTML = sorted
+      .map((s) => {
+        const twd = Math.round(s.tuitionGbp * state.fxRate);
+        const ieltsEval = evaluateIelts(s, state.ielts);
+        let ieltsPill = '';
+        if (ieltsEval.state === 'pass') {
+          ieltsPill = '<span class="pill pill-pass">已達標</span>';
+        } else if (ieltsEval.state === 'fail') {
+          ieltsPill = `<span class="pill pill-fail">${escapeHtml(ieltsEval.text)}</span>`;
+        }
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(s.shortName)}</strong>
+              <span class="sub-text">${escapeHtml(s.program)}</span>
+              <span class="sub-text">申請費 £${s.appFeeGbp}</span>
+            </td>
+            <td>
+              <span class="pill ${statusClass(s.status) === 'status-offer' ? 'pill-pass' : statusClass(s.status) === 'status-interview' ? 'pill-fail' : 'pill-neutral'}">${escapeHtml(s.status)}</span>
+              <span class="sub-text">回覆：${escapeHtml(s.replyDeadline)}</span>
+            </td>
+            <td>
+              <span class="rank-num">#${s.qs2027}</span>
+              <span class="sub-text">2026：#${s.qs2026}</span>
+            </td>
+            <td>
+              <span class="rank-num">#${s.qsSubject2026}</span>
+              <span class="sub-text">Accounting &amp; Finance</span>
+            </td>
+            <td>
+              <strong>£${s.tuitionGbp.toLocaleString()}</strong>
+              <span class="sub-text">約 NT$${twd.toLocaleString()}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(s.depositAmount)}</strong>
+              <span class="sub-text">期限：${escapeHtml(s.depositDeadline)}</span>
+            </td>
+            <td>
+              ${escapeHtml(s.ieltsRule.label)}
+              <div style="margin-top:4px;">${ieltsPill}</div>
+            </td>
+            <td>${escapeHtml(s.academicReq)}</td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
+  // Render Programmes Tab (Tab 3)
+  function renderProgramsTab() {
+    const selector = document.getElementById('program-selector');
+    selector.innerHTML = state.schools
+      .map(
+        (s) => `
+          <button type="button" class="selector-btn ${s.id === activeProgramId ? 'active' : ''}" data-action="select-program" data-id="${s.id}">
+            <strong>${escapeHtml(s.shortName)} — ${escapeHtml(s.program)}</strong>
+            <span>QS 2027 #${s.qs2027}／會金 #${s.qsSubject2026}（${escapeHtml(s.status)}）</span>
+          </button>
+        `
+      )
+      .join('');
+
+    const school = state.schools.find((s) => s.id === activeProgramId) || state.schools[0];
+    const detail = document.getElementById('program-detail');
+
+    detail.innerHTML = `
+      <div class="program-detail-header">
+        <div>
+          <h2>${escapeHtml(school.university)}</h2>
+          <p class="masthead-subtitle">${escapeHtml(school.program)}（${escapeHtml(school.department)}，${escapeHtml(school.campus)}）</p>
+        </div>
+        <div class="masthead-actions">
+          <a class="btn btn-secondary btn-sm" href="${school.url}" target="_blank" rel="noopener noreferrer">開啟官方頁面</a>
+          <button type="button" class="btn btn-primary btn-sm" data-action="edit-school" data-id="${school.id}">編輯進度與筆記</button>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h3>校系特色與優勢</h3>
+          <ul class="clean-list">
+            ${school.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h3>申請門檻與費用重點</h3>
+          <ul class="clean-list">
+            <li><strong>學術背景：</strong>${escapeHtml(school.academicReq)}</li>
+            <li><strong>語言門檻：</strong>${escapeHtml(school.ieltsRule.label)}。${escapeHtml(school.ieltsRule.note)}</li>
+            <li><strong>國際學費：</strong>£${school.tuitionGbp.toLocaleString()}（約 NT$${Math.round(school.tuitionGbp * state.fxRate).toLocaleString()}）</li>
+            <li><strong>訂金與官方截止：</strong>${escapeHtml(school.depositAmount)}；${escapeHtml(school.officialDeadline)}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h3>核心必修課程</h3>
+          <div class="module-tags">
+            ${school.coreModules.map((m) => `<span class="module-tag core">${escapeHtml(m)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="detail-block">
+          <h3>代表性選修課程</h3>
+          <div class="module-tags">
+            ${school.optionalModules.map((m) => `<span class="module-tag">${escapeHtml(m)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-block" style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-hairline);">
+        <h3>個人筆記與最新進度</h3>
+        <p class="section-desc" style="color: var(--ink-primary);">${escapeHtml(school.notes)}</p>
+      </div>
+    `;
+  }
+
+  // Render IELTS Tab (Tab 4)
+  function renderIeltsTab() {
+    document.getElementById('ielts-overall').value = state.ielts.overall;
+    document.getElementById('ielts-listening').value = state.ielts.listening;
+    document.getElementById('ielts-reading').value = state.ielts.reading;
+    document.getElementById('ielts-writing').value = state.ielts.writing;
+    document.getElementById('ielts-speaking').value = state.ielts.speaking;
+
+    const container = document.getElementById('ielts-results');
+    container.innerHTML = state.schools
+      .map((s) => {
+        const res = evaluateIelts(s, state.ielts);
+        const cls = res.state === 'pass' ? 'pass' : res.state === 'fail' ? 'fail' : '';
+        const pillCls = res.state === 'pass' ? 'pill-pass' : res.state === 'fail' ? 'pill-fail' : 'pill-neutral';
+        return `
+          <div class="ielts-card ${cls}">
+            <h3>${escapeHtml(s.shortName)}</h3>
+            <p><span class="pill ${pillCls}">${escapeHtml(res.text)}</span></p>
+            <p><strong>門檻：</strong>${escapeHtml(s.ieltsRule.label)}</p>
+            <p>${escapeHtml(s.ieltsRule.note)}</p>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    document.getElementById('input-fx').value = state.fxRate;
+    renderSummary();
+    renderSchoolList();
+    renderDeadlines();
+    renderCompareTable();
+    renderProgramsTab();
+    renderIeltsTab();
+  }
+
+  // Modals
+  function openSchoolModal(schoolId) {
+    const s = state.schools.find((item) => item.id === schoolId);
+    if (!s) return;
+    document.getElementById('modal-school-title').textContent = `編輯 ${s.shortName} — ${s.program}`;
+    document.getElementById('edit-school-id').value = s.id;
+    document.getElementById('edit-status').value = s.status;
+    document.getElementById('edit-reply-deadline').value = s.replyDeadline;
+    document.getElementById('edit-deposit-deadline').value = s.depositDeadline;
+    document.getElementById('edit-condition').value = s.condition;
+    document.getElementById('edit-priority').value = String(s.priority);
+    document.getElementById('edit-notes').value = s.notes;
+    document.getElementById('school-modal').hidden = false;
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).hidden = true;
+  }
+
+  // Event Wiring
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+    });
+  }
+
+  document.querySelector('.tab-nav').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('filter-status').addEventListener('change', renderSchoolList);
+
+  document.getElementById('input-fx').addEventListener('input', (e) => {
+    const val = parseFloat(e.target.value);
+    if (!Number.isNaN(val) && val >= 20 && val <= 60) {
+      state.fxRate = val;
+      saveState();
+      renderSummary();
+      renderCompareTable();
+      renderProgramsTab();
+    }
+  });
+
+  document.querySelectorAll('.compare-table th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (sortConfig.key === key) {
+        sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortConfig = { key, dir: 'asc' };
+      }
+      renderCompareTable();
+    });
+  });
+
+  document.body.addEventListener('click', (e) => {
+    const closeBtn = e.target.closest('[data-close-modal]');
+    if (closeBtn) {
+      closeModal(closeBtn.dataset.closeModal);
+      return;
+    }
+
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const { action, id } = actionEl.dataset;
+
+    if (action === 'edit-school') {
+      openSchoolModal(id);
+    } else if (action === 'view-program') {
+      activeProgramId = id;
+      renderProgramsTab();
+      switchTab('programs');
+    } else if (action === 'select-program') {
+      activeProgramId = id;
+      renderProgramsTab();
+    } else if (action === 'delete-task') {
+      state.tasks = state.tasks.filter((t) => t.id !== id);
+      saveState('已刪除待辦事項');
+      renderSummary();
+      renderDeadlines();
+    }
+  });
+
+  document.body.addEventListener('change', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const { action, id } = actionEl.dataset;
+
+    if (action === 'change-status') {
+      const school = state.schools.find((s) => s.id === id);
+      if (school) {
+        school.status = actionEl.value;
+        saveState(`已更新 ${school.shortName} 狀態為「${school.status}」`);
+        renderAll();
+      }
+    } else if (action === 'toggle-task') {
+      const task = state.tasks.find((t) => t.id === id);
+      if (task) {
+        task.done = actionEl.checked;
+        saveState(task.done ? '已標記完成' : '已恢復為待辦');
+        renderSummary();
+        renderDeadlines();
+      }
+    }
+  });
+
+  document.getElementById('school-edit-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('edit-school-id').value;
+    const s = state.schools.find((item) => item.id === id);
+    if (!s) return;
+    s.status = document.getElementById('edit-status').value;
+    s.replyDeadline = document.getElementById('edit-reply-deadline').value.trim();
+    s.depositDeadline = document.getElementById('edit-deposit-deadline').value.trim();
+    s.condition = document.getElementById('edit-condition').value.trim();
+    s.priority = parseInt(document.getElementById('edit-priority').value, 10) || 3;
+    s.notes = document.getElementById('edit-notes').value.trim();
+    saveState(`已儲存 ${s.shortName} 的更新`);
+    closeModal('school-modal');
+    renderAll();
+  });
+
+  document.getElementById('btn-open-add-task').addEventListener('click', () => {
+    document.getElementById('task-add-form').reset();
+    document.getElementById('task-modal').hidden = false;
+  });
+
+  document.getElementById('task-add-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('task-title').value.trim();
+    const school = document.getElementById('task-school').value;
+    const due = document.getElementById('task-due').value;
+    const detail = document.getElementById('task-detail').value.trim();
+    if (!title || !due) return;
+    const srcUrl = safeUrl(document.getElementById('task-source-url').value);
+    const srcLabel = document.getElementById('task-source-label').value.trim();
+    const newTask = {
+      id: 't-' + Date.now(),
+      title,
+      school,
+      due,
+      detail,
+      done: false
+    };
+    if (srcUrl) newTask.sources = [{ label: srcLabel || '參考連結', url: srcUrl }];
+    state.tasks.push(newTask);
+    saveState('已新增待辦事項');
+    closeModal('task-modal');
+    renderSummary();
+    renderDeadlines();
+  });
+
+  ['overall', 'listening', 'reading', 'writing', 'speaking'].forEach((field) => {
+    document.getElementById(`ielts-${field}`).addEventListener('input', (e) => {
+      state.ielts[field] = e.target.value;
+      saveState();
+      renderIeltsTab();
+      renderCompareTable();
+    });
+  });
+
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `uk-msc-2027-tracker-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已匯出 JSON 備份檔');
+  });
+
+  document.getElementById('btn-export-html').addEventListener('click', async () => {
+    try {
+      const payload = await encryptPayload(state, activePassword);
+      const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
+      const doc = document.documentElement.cloneNode(true);
+      ['summary-strip', 'school-list', 'deadline-list', 'compare-tbody', 'program-selector', 'program-detail', 'ielts-results'].forEach((id) => {
+        const el = doc.querySelector('#' + id);
+        if (el) el.innerHTML = '';
+      });
+      const ls = doc.querySelector('#lock-screen');
+      if (ls) ls.removeAttribute('hidden');
+      const shell = doc.querySelector('#app-shell');
+      if (shell) shell.setAttribute('hidden', '');
+      const err = doc.querySelector('#unlock-error');
+      if (err) { err.textContent = ''; err.setAttribute('hidden', ''); }
+      const toast = doc.querySelector('#toast');
+      if (toast) { toast.textContent = ''; toast.setAttribute('hidden', ''); }
+      doc.querySelectorAll('.modal-backdrop').forEach((m) => m.setAttribute('hidden', ''));
+      let html = '<!DOCTYPE html>\n' + doc.outerHTML;
+      html = html.replace(
+        /\/\*__DATA_START__\*\/[\s\S]*?\/\*__DATA_END__\*\//,
+        () => '/*__DATA_START__*/ ' + json + ' /*__DATA_END__*/'
+      );
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `uk-msc-2027-tracker-${new Date().toISOString().slice(0, 10)}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載加密的獨立網頁（含目前進度）');
+    } catch {
+      showToast('下載失敗，請改用「匯出備份」');
+    }
+  });
+
+  document.getElementById('input-import').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed || !Array.isArray(parsed.schools)) {
+          showToast('匯入失敗：檔案格式不正確');
+          return;
+        }
+        state = parsed;
+        saveState('已成功匯入備份資料');
+        renderAll();
+      } catch {
+        showToast('匯入失敗：無法解析 JSON');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (!window.confirm('確定要重設為初始 Gmail 彙整資料嗎？目前的自訂修改將會被覆蓋。')) return;
+    state = clone(DEFAULT_DATA);
+    saveState('已重設為原始資料');
+    renderAll();
+  });
+
+  renderAll();
+}
+
+(function () {
+  const OLD_KEY = 'uk_msc_2027_tracker_v1';
+  const ENC_KEY = 'uk_msc_2027_tracker_enc_v1';
+  const SESSION_KEY = 'uk_msc_2027_session_pw';
+  const lockScreen = document.getElementById('lock-screen');
+  const appShell = document.getElementById('app-shell');
+  const form = document.getElementById('unlock-form');
+  const pwInput = document.getElementById('unlock-password');
+  const unlockBtn = document.getElementById('btn-unlock');
+  const errEl = document.getElementById('unlock-error');
+
+  function showError(text) {
+    errEl.textContent = text;
+    errEl.hidden = false;
+  }
+
+  async function unlock(password) {
+    const defaults = await decryptPayload(ENCRYPTED_DATA, password);
+    try { localStorage.removeItem(OLD_KEY); } catch {}
+    let initial = null;
+    try {
+      const raw = localStorage.getItem(ENC_KEY);
+      if (raw) {
+        const saved = await decryptPayload(JSON.parse(raw), password);
+        if (saved && Array.isArray(saved.schools)) initial = saved;
+      }
+    } catch {}
+    if (!initial) initial = JSON.parse(JSON.stringify(defaults));
+    if (Array.isArray(initial.tasks)) {
+      initial.tasks.forEach((t) => {
+        if (!Array.isArray(t.sources) || t.sources.length === 0) {
+          const def = (defaults.tasks || []).find((d) => d.id === t.id);
+          if (def && def.sources) t.sources = JSON.parse(JSON.stringify(def.sources));
+        }
+      });
+    }
+    lockScreen.hidden = true;
+    appShell.hidden = false;
+    startApp(defaults, initial, password);
+  }
+
+  document.getElementById('btn-lock').addEventListener('click', () => {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+    location.reload();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.hidden = true;
+    if (!window.crypto || !window.crypto.subtle) {
+      showError('此加密頁面需透過 HTTPS 網址（如 GitHub Pages）開啟。');
+      return;
+    }
+    unlockBtn.disabled = true;
+    const password = pwInput.value;
+    try {
+      await unlock(password);
+      try { sessionStorage.setItem(SESSION_KEY, password); } catch {}
+      pwInput.value = '';
+    } catch {
+      showError('密碼不正確，請再試一次。');
+      unlockBtn.disabled = false;
+    }
+  });
+
+  if (window.crypto && window.crypto.subtle) {
+    let saved = null;
+    try { saved = sessionStorage.getItem(SESSION_KEY); } catch {}
+    if (saved) {
+      unlock(saved).catch(() => {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+      });
+    }
+  } else {
+    showError('此加密頁面需透過 HTTPS 網址（如 GitHub Pages）開啟。');
+  }
+})();
+
+</script>
+  
+</body>
+</html>
