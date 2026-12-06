@@ -1379,17 +1379,25 @@ function startApp(DEFAULT_DATA, initialState, activePassword) {
     }
   }
 
+  let saveChain = Promise.resolve();
+
   function saveState(message) {
-    encryptPayload(state, activePassword).then((payload) => {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch {
-        showToast('瀏覽器無法自動儲存，請用「下載獨立網頁」或「匯出備份」保存變更');
-        return;
-      }
-      if (message) showToast(message);
-    }).catch(() => showToast('儲存失敗，請用「匯出備份」保存變更'));
+    const snapshot = clone(state);
+    saveChain = saveChain
+      .then(() => encryptPayload(snapshot, activePassword))
+      .then((payload) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          showToast('瀏覽器無法自動儲存，請用「下載獨立網頁」或「匯出備份」保存變更');
+          return;
+        }
+        if (message) showToast(message);
+      })
+      .catch(() => showToast('儲存失敗，請用「匯出備份」保存變更'));
+    window.__flushTrackerSave = () => saveChain;
   }
+  window.__flushTrackerSave = () => saveChain;
 
   function showToast(text) {
     const el = document.getElementById('toast');
@@ -2094,7 +2102,12 @@ function startApp(DEFAULT_DATA, initialState, activePassword) {
     startApp(defaults, initial, password);
   }
 
-  document.getElementById('btn-lock').addEventListener('click', () => {
+  document.getElementById('btn-lock').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-lock');
+    btn.disabled = true;
+    if (typeof window.__flushTrackerSave === 'function') {
+      try { await window.__flushTrackerSave(); } catch {}
+    }
     try { sessionStorage.removeItem(SESSION_KEY); } catch {}
     location.reload();
   });
@@ -2112,6 +2125,7 @@ function startApp(DEFAULT_DATA, initialState, activePassword) {
       await unlock(password);
       try { sessionStorage.setItem(SESSION_KEY, password); } catch {}
       pwInput.value = '';
+      unlockBtn.disabled = false;
     } catch {
       showError('密碼不正確，請再試一次。');
       unlockBtn.disabled = false;
